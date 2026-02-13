@@ -1,0 +1,17 @@
+{
+  "name": "scale-collector",
+  "version": "1.0.0",
+  "description": "Scale Computing SC// Platform live-viewer collector",
+  "private": true,
+  "scripts": {
+    "dev:server": "cd server && npx ts-node src/index.ts",
+    "dev:client": "cd client && npx vite --port 5173",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build:client": "cd client && npx vite build",
+    "start": "npm run build:client && cd server && node -r ts-node/register src/index.ts",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

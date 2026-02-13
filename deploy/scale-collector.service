@@ -1,0 +1,27 @@
+[Unit]
+Description=Scale Collector — SC// Platform Cluster Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=scale-collector
+Group=scale-collector
+WorkingDirectory=/opt/scale-collector
+Environment=NODE_ENV=production
+Environment=PORT=3001
+ExecStart=__NODE_PATH__ server/dist/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=scale-collector
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/scale-collector/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

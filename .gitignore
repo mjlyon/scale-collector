@@ -1,0 +1,8 @@
+node_modules/
+dist/
+server/dist/
+data/*.db
+*.tar.gz
+*.tgz
+.env
+.DS_Store
